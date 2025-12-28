@@ -1,0 +1,40 @@
+/* Editable content styles */
+[contenteditable="true"]:focus {
+  outline: none;
+  background-color: rgba(99, 102, 241, 0.05);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+[contenteditable="true"]:hover {
+  background-color: rgba(99, 102, 241, 0.03);
+}
+
+/* Button hover effects */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  nav > div {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    gap: 1rem;
+  }
+  
+  nav > div > div:nth-child(2) {
+    display: none;
+  }
+  
+  nav > div > div:nth-child(3) > div:nth-child(2) {
+    display: none;
+  }
+}

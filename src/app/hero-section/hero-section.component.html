@@ -1,0 +1,460 @@
+<div class="flex-1 bg-gray-50 overflow-y-auto">
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    
+    <div class="mb-12">
+      <app-hero-title
+        [title]="lessonTitle"
+        [duration]="lessonDuration"
+        [author]="authorName"
+        [isEditMode]="isEditMode"
+        (titleChange)="onTitleChange($event)"
+        (durationChange)="onDurationChange($event)">
+      </app-hero-title>
+    </div>
+
+    <div *ngIf="components.length > 0" class="space-y-6 mb-8">
+      <ng-container *ngFor="let component of components">
+
+        <app-text-content
+          *ngIf="component.type === 'heading' || component.type === 'paragraph'"
+          [type]="component.type === 'heading' ? 'heading' : 'paragraph'"
+          [content]="component.content"
+          [isEditMode]="isEditMode"
+          (contentChange)="updateComponentContent(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-text-content>
+
+
+        <app-video-player
+          *ngIf="component.type === 'video'"
+          [videoUrl]="component.data?.videoUrl || ''"
+          [videoTitle]="component.data?.videoTitle || ''"
+          [isEditMode]="isEditMode"
+          (videoUrlChange)="updateComponentVideoUrl(component.id, $event)"
+          (videoTitleChange)="updateComponentVideoTitle(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-video-player>
+
+
+        <app-flipcard
+          *ngIf="component.type === 'flipcard'"
+          [cards]="component.data?.cards || []"
+          [isEditMode]="isEditMode"
+          (cardsChange)="updateComponentCards(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-flipcard>
+
+        <app-vertical-expansion
+          *ngIf="component.type === 'expansion'"
+          [items]="component.data?.items || []"
+          [isEditMode]="isEditMode"
+          (itemsChange)="updateComponentExpansionItems(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-vertical-expansion>
+
+        <app-quote-gallery
+          *ngIf="component.type === 'quote'"
+          [quotes]="component.data?.quotes || []"
+          [isEditMode]="isEditMode"
+          (quotesChange)="updateComponentQuotes(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-quote-gallery>
+
+        <app-categorization
+          *ngIf="component.type === 'categorization'"
+          [data]="component.data"
+          [isEditMode]="isEditMode"
+          (dataChange)="updateComponentCategorizationData(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-categorization>
+
+        <app-reorder-steps
+          *ngIf="component.type === 'reorder'"
+          [steps]="component.data?.steps || []"
+          [title]="component.data?.title || 'REORDER STEPS'"
+          [isEditMode]="isEditMode"
+          (stepsChange)="updateComponentReorderSteps(component.id, $event)"
+          (titleChange)="updateComponentReorderTitle(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-reorder-steps>
+
+        <app-image-hotspot
+          *ngIf="component.type === 'hotspot'"
+          [data]="component.data"
+          [isEditMode]="isEditMode"
+          (dataChange)="updateComponentHotspotData(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-image-hotspot>
+
+        <app-bar-graph
+          *ngIf="component.type === 'bargraph'"
+          [data]="component.data"
+          [isEditMode]="isEditMode"
+          (dataChange)="updateComponentBarGraphData(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-bar-graph>
+
+        <app-fill-blank
+          *ngIf="component.type === 'fillblank'"
+          [data]="component.data"
+          [isEditMode]="isEditMode"
+          (dataChange)="updateComponentFillBlankData(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-fill-blank>
+
+        <app-decision-point
+          *ngIf="component.type === 'decision'"
+          [data]="component.data"
+          [isEditMode]="isEditMode"
+          (dataChange)="updateComponentDecisionData(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-decision-point>
+
+        <app-story
+          *ngIf="component.type === 'story'"
+          [screens]="component.data?.screens || []"
+          [courseName]="lessonTitle"
+          [isEditMode]="isEditMode"
+          (screensChange)="updateComponentStoryData(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-story>
+
+        <app-code-snippet
+          *ngIf="component.type === 'code'"
+          [title]="component.data?.title || ''"
+          [language]="component.data?.language || 'javascript'"
+          [code]="component.data?.code || ''"
+          [isEditMode]="isEditMode"
+          (titleChange)="updateComponentCodeTitle(component.id, $event)"
+          (codeChange)="updateComponentCodeContent(component.id, $event)"
+          (duplicate)="duplicateComponent(component.id)"
+          (delete)="deleteComponent(component.id)">
+        </app-code-snippet>
+      </ng-container>
+    </div>
+
+    <div *ngIf="components.length > 0 && isCourseSetupComplete" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-indigo-400 hover:bg-indigo-50/30 transition-all cursor-pointer group"
+         (click)="openComponentMenu()">
+      <div class="flex items-center justify-center gap-2 text-gray-500 group-hover:text-indigo-600 transition-all">
+        <lucide-icon [img]="Plus" [size]="20"></lucide-icon>
+        <span class="font-medium">Press 'Ctrl + /' to insert content</span>
+      </div>
+    </div>
+
+    <div *ngIf="components.length === 0 && isCourseSetupComplete" class="flex flex-col items-center justify-center min-h-[40vh]">
+      <div class="bg-white border-2 border-dashed border-gray-300 rounded-2xl p-12 max-w-2xl w-full text-center hover:border-indigo-400 hover:bg-indigo-50/30 transition-all cursor-pointer group"
+           (click)="openComponentMenu()">
+        <div class="mb-6">
+          <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-indigo-200 transition-all">
+            <lucide-icon [img]="Plus" [size]="32" class="text-indigo-600"></lucide-icon>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-3">Add Component</h2>
+          <p class="text-gray-600 mb-4">
+            Start building your lesson by adding interactive components
+          </p>
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-lg text-sm font-medium text-gray-700">
+            <kbd class="px-2 py-1 bg-white border border-gray-300 rounded shadow-sm font-mono text-xs">Ctrl</kbd>
+            <span>+</span>
+            <kbd class="px-2 py-1 bg-white border border-gray-300 rounded shadow-sm font-mono text-xs">/</kbd>
+            <span class="ml-2">to open component menu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3 justify-center">
+        <button 
+          (click)="addComponent('paragraph')"
+          class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all shadow-sm">
+          <div class="flex items-center gap-2">
+            <lucide-icon [img]="AlignLeft" [size]="16"></lucide-icon>
+            <span>Text Content</span>
+          </div>
+        </button>
+        <button 
+          (click)="addComponent('heading')"
+          class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all shadow-sm">
+          <div class="flex items-center gap-2">
+            <lucide-icon [img]="Type" [size]="16"></lucide-icon>
+            <span>Heading</span>
+          </div>
+        </button>
+        <button 
+          (click)="addComponent('video')"
+          class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all shadow-sm">
+          <div class="flex items-center gap-2">
+            <lucide-icon [img]="Video" [size]="16"></lucide-icon>
+            <span>Video</span>
+          </div>
+        </button>
+        <button 
+          (click)="addComponent('code')"
+          class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all shadow-sm">
+          <div class="flex items-center gap-2">
+            <lucide-icon [img]="Code" [size]="16"></lucide-icon>
+            <span>Code Snippet</span>
+          </div>
+        </button>
+        <button 
+          (click)="addComponent('quiz')"
+          class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all shadow-sm">
+          <div class="flex items-center gap-2">
+            <lucide-icon [img]="HelpCircle" [size]="16"></lucide-icon>
+            <span>Quiz</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Message for when course structure is not set up -->
+    <div *ngIf="!isCourseSetupComplete" class="flex flex-col items-center justify-center min-h-[40vh] text-center">
+      <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-12 max-w-2xl w-full">
+        <div class="mb-6">
+          <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <lucide-icon [img]="Layers" [size]="32" class="text-indigo-600"></lucide-icon>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-900 mb-3">Set Up Your Course First</h2>
+          <p class="text-gray-600 mb-4">
+            Before adding lesson content, please create your course structure in the sidebar:
+          </p>
+          <ol class="text-left space-y-2 max-w-md mx-auto text-gray-700">
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-indigo-500 text-white rounded-full flex items-center justify-center text-sm font-bold">1</span>
+              <span>Click "<strong>Create First Module</strong>" in the left sidebar</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-indigo-500 text-white rounded-full flex items-center justify-center text-sm font-bold">2</span>
+              <span>Add a <strong>lesson</strong> to your module</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-6 h-6 bg-indigo-500 text-white rounded-full flex items-center justify-center text-sm font-bold">3</span>
+              <span>Then you can start adding interactive content here!</span>
+            </li>
+          </ol>
+          
+          <!-- Quick Demo Button -->
+          <div class="mt-6 pt-6 border-t border-indigo-200">
+            <p class="text-sm text-gray-600 mb-3">Or try a quick demo:</p>
+            <button
+              (click)="populateMergeSortContent()"
+              class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-md transition-all inline-flex items-center gap-2">
+              <span>✨ Load Merge Sort Demo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showComponentMenu && isCourseSetupComplete" class="fixed inset-0 z-40" (click)="closeComponentMenu()">
+    <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-xl shadow-2xl w-72 max-h-[70vh] overflow-y-auto" (click)="$event.stopPropagation()">
+      <div class="sticky top-0 bg-white border-b border-gray-100 px-3 py-2.5 flex justify-between items-center rounded-t-xl">
+        <h3 class="text-sm font-semibold text-gray-900">Component Menu</h3>
+        <button (click)="closeComponentMenu()" class="text-gray-400 hover:text-gray-600 p-0.5">
+          <span class="text-xl leading-none">×</span>
+        </button>
+      </div>
+
+      <div class="p-2.5">
+        <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 px-1.5">CORE ELEMENTS</div>
+        
+        <button 
+          (click)="addComponent('paragraph')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="AlignLeft" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Text Content</div>
+            <div class="text-[10px] text-gray-500 truncate">Standard explanation block</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('heading')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="Type" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Heading</div>
+            <div class="text-[10px] text-gray-500 truncate">Section title</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('video')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="Video" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Video</div>
+            <div class="text-[10px] text-gray-500 truncate">Educational video player</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('code')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="Code" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Code Snippet</div>
+            <div class="text-[10px] text-gray-500 truncate">Interactive code editor</div>
+          </div>
+        </button>
+
+        <!-- INTERACTIVE CARDS Section -->
+        <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-3 mb-1.5 px-1.5">INTERACTIVE CARDS</div>
+        
+        <button 
+          (click)="addComponent('flipcard')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="Layers" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">3D Flipcards</div>
+            <div class="text-[10px] text-gray-500 truncate">Self-quizzing multi-shape sets</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('expansion')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="Copy" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Expandable Cards</div>
+            <div class="text-[10px] text-gray-500 truncate">Vertical/Horizontal reveal</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('quote')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="Quote" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Quote Gallery</div>
+            <div class="text-[10px] text-gray-500 truncate">Responsive grid of insights</div>
+          </div>
+        </button>
+
+        <div class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-3 mb-1.5 px-1.5">LEARNING ACTIVITIES</div>
+        
+        <button 
+          (click)="addComponent('categorization')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="Grid3x3" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">D&D Categorization</div>
+            <div class="text-[10px] text-gray-500 truncate">Drag items into categories</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('reorder')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="ListOrdered" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Reorder Steps</div>
+            <div class="text-[10px] text-gray-500 truncate">Sequence arrangement activity</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('hotspot')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="MapPin" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Image Hotspot</div>
+            <div class="text-[10px] text-gray-500 truncate">Click to find errors or points</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('bargraph')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="BarChart3" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Bar Graph</div>
+            <div class="text-[10px] text-gray-500 truncate">Data visualization with bars</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('fillblank')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="PenLine" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Fill in the Blank</div>
+            <div class="text-[10px] text-gray-500 truncate">Interactive sentence completion</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('decision')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="MessageSquareQuote" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Decision Point</div>
+            <div class="text-[10px] text-gray-500 truncate">Multiple perspective scenarios</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('story')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="MessageSquareQuote" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Story</div>
+            <div class="text-[10px] text-gray-500 truncate">Interactive story with multiple screens</div>
+          </div>
+        </button>
+
+        <button 
+          (click)="addComponent('quiz')"
+          class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-gray-50 transition-all group flex items-center gap-2.5">
+          <div class="w-5 h-5 flex items-center justify-center text-gray-600">
+            <lucide-icon [img]="HelpCircle" [size]="16"></lucide-icon>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-gray-900 text-xs">Quiz Component</div>
+            <div class="text-[10px] text-gray-500 truncate">Test knowledge retention</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

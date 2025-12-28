@@ -1,0 +1,90 @@
+<div class="group relative mb-8">
+  
+  <div *ngIf="isEditMode" class="absolute -left-10 top-4 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+    <button 
+      class="p-1.5 text-gray-400 hover:text-gray-600 cursor-grab active:cursor-grabbing bg-white/80 backdrop-blur-sm rounded shadow-sm border border-gray-200 hover:border-gray-300"
+      title="Drag to reorder">
+      <lucide-icon [img]="GripVertical" [size]="16"></lucide-icon>
+    </button>
+  </div>
+
+  <div *ngIf="isEditMode" class="absolute -top-2 -right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+    <button
+      (click)="onDuplicate()"
+      class="p-1.5 text-gray-500 hover:text-indigo-600 bg-white hover:bg-indigo-50 rounded-lg transition-all shadow-sm border border-gray-200"
+      title="Duplicate">
+      <lucide-icon [img]="Copy" [size]="16"></lucide-icon>
+    </button>
+    <button
+      (click)="onDelete()"
+      class="p-1.5 text-gray-500 hover:text-red-600 bg-white hover:bg-red-50 rounded-lg transition-all shadow-sm border border-gray-200"
+      title="Delete">
+      <lucide-icon [img]="Trash2" [size]="16"></lucide-icon>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div *ngFor="let quote of quotes" 
+         class="quote-card"
+         [ngClass]="getQuoteClass(quote.style)">
+      
+      <div class="quote-icon">
+        <lucide-icon [img]="Quote" [size]="40"></lucide-icon>
+      </div>
+
+      <div class="quote-content">
+        <div 
+          *ngIf="isEditMode"
+          [attr.contenteditable]="isEditMode"
+          [textContent]="quote.text"
+          (blur)="updateQuoteText(quote.id, $event)"
+          class="quote-text cursor-text focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 -mx-2 -my-1 min-h-[3rem]"
+          data-placeholder="Click to add quote text...">
+        </div>
+        <div *ngIf="!isEditMode" class="quote-text">
+          {{ quote.text || 'Design is not just what it looks like and feels like.' }}
+        </div>
+      </div>
+
+      <div class="quote-author-section">
+        <span class="quote-dash">—</span>
+        <div 
+          *ngIf="isEditMode"
+          [attr.contenteditable]="isEditMode"
+          [textContent]="quote.author"
+          (blur)="updateQuoteAuthor(quote.id, $event)"
+          class="quote-author cursor-text focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 -mx-2 -my-1"
+          data-placeholder="AUTHOR NAME">
+        </div>
+        <div *ngIf="!isEditMode" class="quote-author">
+          {{ quote.author || 'STEVE JOBS' }}
+        </div>
+      </div>
+
+      <div *ngIf="isEditMode" class="quote-actions">
+        <button
+          (click)="cycleStyle(quote.id)"
+          class="action-btn"
+          title="Change style">
+          <lucide-icon [img]="Copy" [size]="14"></lucide-icon>
+        </button>
+        <button 
+          *ngIf="quotes.length > 1"
+          (click)="removeQuote(quote.id)"
+          class="action-btn"
+          title="Delete quote">
+          <lucide-icon [img]="Trash2" [size]="14"></lucide-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isEditMode" class="mt-6 flex justify-center">
+    <button 
+      (click)="addQuote()"
+      class="px-6 py-3 bg-white border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-700 hover:bg-indigo-50 hover:border-indigo-400 hover:text-indigo-700 transition-all shadow-sm flex items-center gap-2">
+      <lucide-icon [img]="Plus" [size]="18"></lucide-icon>
+      <span>Add Another Quote</span>
+    </button>
+  </div>
+</div>

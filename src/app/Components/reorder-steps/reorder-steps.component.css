@@ -1,0 +1,35 @@
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.4s ease-out;
+}
+
+[draggable="true"] {
+  user-select: none;
+}
+
+[draggable="true"]:active {
+  opacity: 0.7;
+  cursor: grabbing;
+}
+
+[contentEditable="true"]:focus {
+  outline: 2px solid rgb(99 102 241 / 0.3);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+[contentEditable="true"]:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  font-style: italic;
+}

@@ -1,0 +1,109 @@
+
+.flipcard-container {
+  perspective: 1000px;
+  height: 320px;
+}
+
+
+.flipcard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.flipcard.flipped {
+  transform: rotateY(180deg);
+}
+
+
+.flipcard-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.flipcard-face:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+.flipcard-front {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+
+.flipcard-back {
+  transform: rotateY(180deg);
+}
+
+
+[contenteditable="true"]:focus {
+  outline: none;
+}
+
+[contenteditable="true"]:empty:before {
+  content: attr(data-placeholder);
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+  pointer-events: none;
+}
+
+.flipcard-back [contenteditable="true"]:empty:before {
+  color: #9ca3af;
+}
+
+[contenteditable="true"]:focus:empty:before {
+  opacity: 0.7;
+}
+
+
+* {
+  transition: all 0.2s ease;
+}
+
+
+.flipcard.flipped .flipcard-face {
+  user-select: none;
+}
+
+
+@media (max-width: 768px) {
+  .flipcard-container {
+    height: 280px;
+  }
+}
+
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flipcard-container {
+  animation: slideIn 0.3s ease-out;
+}
+
+
+[contenteditable="true"]:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+}
+
+.flipcard-back [contenteditable="true"]:hover {
+  background-color: rgba(99, 102, 241, 0.05);
+}

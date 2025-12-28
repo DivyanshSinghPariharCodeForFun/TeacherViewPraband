@@ -1,0 +1,191 @@
+<div class="story-container">
+  <!-- Edit Mode Controls -->
+  <div *ngIf="isEditMode" class="edit-controls">
+    <button class="icon-btn drag-handle">
+      <lucide-icon [img]="GripVertical" [size]="16"></lucide-icon>
+    </button>
+    <span class="component-label">
+      <lucide-icon [img]="MessageSquare" [size]="14"></lucide-icon>
+      Story
+    </span>
+    <div class="spacer"></div>
+    <button class="icon-btn" (click)="onDuplicate()" title="Duplicate">
+      <lucide-icon [img]="Copy" [size]="16"></lucide-icon>
+    </button>
+    <button class="icon-btn delete-btn" (click)="onDelete()" title="Delete">
+      <lucide-icon [img]="Trash2" [size]="16"></lucide-icon>
+    </button>
+  </div>
+
+  <!-- Story Editor -->
+  <div class="story-editor">
+    <!-- Left Panel - Editor -->
+    <div class="editor-panel">
+      <div class="editor-header">
+        <h3>Story Editor</h3>
+        <button *ngIf="isEditMode" class="btn-preview">Live Preview</button>
+      </div>
+
+      <!-- Title Input -->
+      <div class="form-group">
+        <label>TYPE YOUR CONTENT HERE</label>
+        <div
+          class="editable-field title-field"
+          contenteditable="true"
+          (blur)="updateTitle($event)"
+          [textContent]="currentScreen.title"
+        ></div>
+      </div>
+
+      <!-- Description Input -->
+      <div class="form-group">
+        <label>DESCRIPTION (OPTIONAL)</label>
+        <div
+          class="editable-field description-field"
+          contenteditable="true"
+          (blur)="updateDescription($event)"
+          [textContent]="currentScreen.description"
+        ></div>
+      </div>
+
+      <!-- Content Type Selection -->
+      <div class="form-group">
+        <label>CONTENT TYPE</label>
+        <div class="content-type-buttons">
+          <button
+            class="type-btn"
+            [class.active]="currentScreen.type === 'question'"
+            (click)="setContentType('question')"
+          >
+            <lucide-icon [img]="HelpCircle" [size]="20" class="type-icon-svg"></lucide-icon>
+            Question
+          </button>
+          <button
+            class="type-btn"
+            [class.active]="currentScreen.type === 'story'"
+            (click)="setContentType('story')"
+          >
+            <lucide-icon [img]="BookOpen" [size]="20" class="type-icon-svg"></lucide-icon>
+            Story
+          </button>
+          <button
+            class="type-btn"
+            [class.active]="currentScreen.type === 'quote'"
+            (click)="setContentType('quote')"
+          >
+            <lucide-icon [img]="Quote" [size]="20" class="type-icon-svg"></lucide-icon>
+            Quote
+          </button>
+        </div>
+      </div>
+
+      <!-- Answer Options (for question type) -->
+      <div *ngIf="currentScreen.type === 'question'" class="form-group">
+        <label>ANSWER OPTIONS</label>
+        <div class="options-list">
+          <div *ngFor="let option of currentScreen.options; let i = index" class="option-item">
+            <span class="option-label">{{ option.label }}</span>
+            <div
+              class="editable-field option-field"
+              contenteditable="true"
+              (blur)="updateOption(i, $event)"
+              [textContent]="option.text"
+            ></div>
+            <button
+              *ngIf="currentScreen.options && currentScreen.options.length > 2"
+              class="icon-btn-small"
+              (click)="removeOption(i)"
+              title="Remove option"
+            >
+              <lucide-icon [img]="X" [size]="14"></lucide-icon>
+            </button>
+          </div>
+        </div>
+        <button class="btn-add-option" (click)="addOption()">
+          <lucide-icon [img]="Plus" [size]="16"></lucide-icon>
+          Add Another Option
+        </button>
+      </div>
+
+      <!-- Correct Answer (for question type) -->
+      <div *ngIf="currentScreen.type === 'question'" class="form-group">
+        <label>CORRECT ANSWER</label>
+        <div class="correct-answer-selector">
+          <button 
+            *ngFor="let option of currentScreen.options; let i = index"
+            class="answer-option-btn"
+            [class.selected]="currentScreen.correctAnswer === option.label"
+            (click)="setCorrectAnswer(option.label)"
+          >
+            {{ option.label }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel - Preview -->
+    <div class="preview-panel">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <!-- Screen Content -->
+          <div class="screen-content" [ngClass]="'type-' + currentScreen.type">
+            <!-- Progress Bars -->
+            <div class="progress-bars">
+              <div *ngFor="let screen of screens; let i = index" class="progress-bar">
+                <div class="progress-fill" [class.completed]="i < currentScreenIndex" [class.active]="i === currentScreenIndex"></div>
+              </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+              <h2 class="content-title">{{ currentScreen.title }}</h2>
+              <p class="content-description">{{ currentScreen.description }}</p>
+
+              <!-- Options (for question type) -->
+              <div *ngIf="currentScreen.type === 'question' && currentScreen.options" class="options-preview">
+                <button *ngFor="let option of currentScreen.options" class="option-btn">
+                  {{ option.label }}. {{ option.text }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="screen-footer">
+              <div class="category-tag">
+                {{ courseName }}
+              </div>
+              <div class="swipe-hint">Swipe up to continue →</div>
+            </div>
+          </div>
+
+          <!-- Add New Screen Button -->
+          <button class="btn-add-screen" (click)="addNewScreen()">
+            <lucide-icon [img]="Plus" [size]="20"></lucide-icon>
+            Add New Screen
+          </button>
+        </div>
+
+        <!-- Screen Navigation -->
+        <div class="screen-navigation">
+          <button
+            *ngFor="let screen of screens; let i = index"
+            class="screen-dot"
+            [class.active]="i === currentScreenIndex"
+            (click)="goToScreen(i)"
+            [title]="'Screen ' + (i + 1)"
+          >
+            <span class="screen-number">{{ i + 1 }}</span>
+            <button
+              *ngIf="screens.length > 1"
+              class="remove-screen-btn"
+              (click)="removeScreen(i); $event.stopPropagation()"
+              title="Remove screen"
+            >
+              ×
+            </button>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

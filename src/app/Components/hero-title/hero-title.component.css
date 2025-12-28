@@ -1,0 +1,15 @@
+/* Editable title styles */
+[contenteditable="true"]:focus {
+  outline: none;
+  background-color: rgba(99, 102, 241, 0.05);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+[contenteditable="true"]:hover {
+  background-color: rgba(99, 102, 241, 0.03);
+}
+
+/* Smooth transitions */
+h1, span {
+  transition: all 0.2s ease;
+}

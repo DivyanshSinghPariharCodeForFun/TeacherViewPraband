@@ -1,0 +1,54 @@
+<div class="code-snippet-container">
+  <!-- Edit Mode Controls -->
+  <div *ngIf="isEditMode" class="edit-controls">
+    <button class="icon-btn drag-handle">
+      <lucide-icon [img]="GripVertical" [size]="16"></lucide-icon>
+    </button>
+    <span class="component-label">
+      <lucide-icon [img]="Code" [size]="14"></lucide-icon>
+      Code Snippet
+    </span>
+    <div class="spacer"></div>
+    <button class="icon-btn" (click)="onDuplicate()" title="Duplicate">
+      <lucide-icon [img]="Copy" [size]="16"></lucide-icon>
+    </button>
+    <button class="icon-btn delete-btn" (click)="onDelete()" title="Delete">
+      <lucide-icon [img]="Trash2" [size]="16"></lucide-icon>
+    </button>
+  </div>
+
+  <!-- Code Snippet Content -->
+  <div class="code-snippet-content">
+    <!-- Header -->
+    <div class="code-header">
+      <div class="code-title-section">
+        <div
+          *ngIf="isEditMode"
+          class="editable-title"
+          contenteditable="true"
+          (blur)="updateTitle($event)"
+          [textContent]="title"
+        ></div>
+        <div *ngIf="!isEditMode" class="code-title">{{ title }}</div>
+      </div>
+      <div class="code-header-actions">
+        <div class="language-badge">{{ language }}</div>
+        <button class="copy-btn" (click)="copyCode()" title="Copy code">
+          <lucide-icon [img]="Copy" [size]="16"></lucide-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Code Display/Editor -->
+    <div class="code-wrapper">
+      <textarea
+        *ngIf="isEditMode"
+        class="code-editor"
+        [value]="code"
+        (input)="updateCode($event)"
+        spellcheck="false"
+      ></textarea>
+      <pre *ngIf="!isEditMode" class="code-display"><code>{{ code }}</code></pre>
+    </div>
+  </div>
+</div>

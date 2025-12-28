@@ -1,0 +1,72 @@
+<nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="flex items-center justify-between px-6 py-3 gap-8 max-w-full">
+        <div class="flex items-center gap-4 flex-1 min-w-0">
+            <h1 
+                class="text-xl font-semibold text-gray-900 whitespace-nowrap cursor-default">{{ appTitle }}</h1>
+
+            <nav class="flex items-center gap-2" aria-label="Breadcrumb">
+                <ng-container *ngFor="let crumb of breadcrumbs; let isFirst = first; let isLast = last; let i = index">
+                    <lucide-icon *ngIf="!isFirst" [img]="ChevronRight" [size]="16" class="text-gray-400"></lucide-icon>
+
+                    <span *ngIf="!crumb.isActive"
+                        class="text-sm font-medium text-gray-500 whitespace-nowrap">
+                        {{ crumb.label }}
+                    </span>
+
+                    <span 
+                        *ngIf="crumb.isActive" 
+                        class="text-sm font-semibold text-gray-900 whitespace-nowrap">
+                        {{ crumb.label }}
+                    </span>
+                </ng-container>
+            </nav>
+
+            <span class="px-2.5 py-1 bg-[#F1F5F9] text-[#475569] text-xs font-medium rounded-md whitespace-nowrap">
+                {{ draftStatus }}
+            </span>
+        </div>
+
+        <div class="flex items-center gap-4 flex-shrink-0">
+            <div class="flex items-center gap-1 bg-[#F1F5F9] rounded-md">
+                <button
+                    class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-all flex items-center justify-center"
+                    aria-label="Mobile preview"
+                    title="Mobile Preview">
+                    <lucide-icon [img]="Smartphone" [size]="20"></lucide-icon>
+                </button>
+                <button
+                    class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-all flex items-center justify-center"
+                    aria-label="Desktop preview"
+                    title="Desktop Preview">
+                    <lucide-icon [img]="Monitor" [size]="20"></lucide-icon>
+                </button>
+            </div>
+
+            <button
+                (click)="previewLesson()"
+                class="flex items-center gap-2 px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-md border border-gray-300 hover:bg-gray-50 hover:border-gray-400 transition-all whitespace-nowrap">
+                <lucide-icon [img]="Eye" [size]="16"></lucide-icon>
+                Preview Lesson
+            </button>
+            <button
+                (click)="publishChanges()"
+                class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-all whitespace-nowrap shadow-sm">
+                Publish Changes
+            </button>
+
+            <div class="flex items-center gap-2">
+                <button
+                    (click)="openSettings()"
+                    class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-all"
+                    title="Settings">
+                    <lucide-icon [img]="Settings" [size]="18"></lucide-icon>
+                </button>
+                <span
+                    class="w-8 h-8 rounded-full bg-[#F1F5F9] text-[#64748B] border border-[#E2E8F0] border-solid flex items-center justify-center text-sm font-semibold cursor-pointer hover:bg-[#E2E8F0] transition-all"
+                    title="User Profile">
+                    {{ userName }}
+                </span>
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,75 @@
+.accordion-item {
+  transition: all 0.3s ease;
+}
+
+.accordion-header {
+  user-select: none;
+}
+
+.accordion-header:active {
+  background-color: rgba(99, 102, 241, 0.05);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-content.expanded {
+  max-height: 1000px;
+}
+
+.accordion-content-inner {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[contenteditable="true"]:focus {
+  outline: none;
+}
+
+[contenteditable="true"]:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  font-style: italic;
+  pointer-events: none;
+}
+
+[contenteditable="true"]:focus:empty:before {
+  color: #d1d5db;
+}
+
+[contenteditable="true"]:hover {
+  background-color: rgba(99, 102, 241, 0.05);
+  border-radius: 0.5rem;
+}
+
+* {
+  transition: all 0.2s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordion-item {
+  animation: slideIn 0.3s ease-out;
+}
